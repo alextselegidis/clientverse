@@ -49,6 +49,18 @@ class DocumentEmailsTest extends TestCase
         });
     }
 
+    public function test_emailing_a_draft_contract_marks_it_sent(): void
+    {
+        Notification::fake();
+
+        $contract = Contract::create(['customer_id' => Customer::create(['name' => 'Jane', 'email' => 'jane@acme.test'])->id,
+            'title' => 'NDA', 'status' => 'draft']);
+
+        $this->actingAs(User::factory()->create())->post(route('contracts.email', $contract))->assertSessionHas('success');
+
+        $this->assertSame('sent', $contract->fresh()->status);
+    }
+
     public function test_nothing_is_sent_or_changed_without_a_customer_email(): void
     {
         Notification::fake();
@@ -61,6 +73,7 @@ class DocumentEmailsTest extends TestCase
         $this->actingAs($user)->post(route('invoices.email', $invoice))->assertSessionHas('error');
 
         $this->assertSame('draft', $invoice->fresh()->status);
+        $this->assertSame('draft', $contract->fresh()->status);
         Notification::assertNothingSent();
     }
 

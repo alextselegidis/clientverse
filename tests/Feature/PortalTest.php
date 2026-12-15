@@ -13,6 +13,7 @@
 namespace Tests\Feature;
 
 use App\Models\Contact;
+use App\Models\Contract;
 use App\Models\Customer;
 use App\Models\Invoice;
 use App\Models\Ticket;
@@ -41,13 +42,16 @@ class PortalTest extends TestCase
         Invoice::create(['customer_id' => $contact->customer_id, 'status' => 'sent', 'number' => 'INV-MINE']);
         Invoice::create(['customer_id' => $contact->customer_id, 'status' => 'draft', 'number' => 'INV-DRAFT']);
         Invoice::create(['customer_id' => Customer::create(['name' => 'Other'])->id, 'status' => 'sent', 'number' => 'INV-OTHER']);
+        Contract::create(['customer_id' => $contact->customer_id, 'status' => 'sent', 'title' => 'CON-MINE']);
+        Contract::create(['customer_id' => $contact->customer_id, 'status' => 'draft', 'title' => 'CON-DRAFT']);
 
         $this->get(route('portal'))->assertRedirect(route('portal.login'));
         $this->post(route('portal.login.perform'), ['email' => 'jane@acme.test', 'password' => 'wrong'])->assertSessionHasErrors('email');
         $this->post(route('portal.login.perform'), ['email' => 'jane@acme.test', 'password' => 'secret-pass'])
             ->assertRedirect(route('portal'));
 
-        $this->get(route('portal'))->assertOk()->assertSee('INV-MINE')->assertDontSee('INV-DRAFT')->assertDontSee('INV-OTHER');
+        $this->get(route('portal'))->assertOk()->assertSee('INV-MINE')->assertDontSee('INV-DRAFT')->assertDontSee('INV-OTHER')
+            ->assertSee('CON-MINE')->assertDontSee('CON-DRAFT');
         $this->assertGuest('web');
     }
 

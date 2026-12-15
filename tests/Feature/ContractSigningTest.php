@@ -31,6 +31,10 @@ class ContractSigningTest extends TestCase
         ]);
         $url = $contract->signingUrl();
 
+        $this->from($url)->post($url, ['signer_name' => 'Jane Doe', 'agree' => '1']);
+        $this->assertNull($contract->fresh()->signed_at);
+        $contract->update(['status' => 'sent']);
+
         $this->get(route('public.contracts.show', $contract))->assertForbidden();
         $this->post(route('public.contracts.sign', $contract), ['signer_name' => 'Mallory', 'agree' => '1'])->assertForbidden();
 

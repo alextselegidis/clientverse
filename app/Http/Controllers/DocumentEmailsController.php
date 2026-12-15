@@ -56,7 +56,7 @@ class DocumentEmailsController extends Controller
         return $this->send($contract->customer, 'contract', [
             'title' => $contract->title,
             'link' => $contract->signingUrl(),
-        ]);
+        ], fn () => $contract->status === 'draft' && $contract->update(['status' => 'sent']));
     }
 
     public function subscription(Subscription $subscription)

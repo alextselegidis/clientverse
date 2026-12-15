@@ -156,7 +156,7 @@
                             </td>
                             <td>
                                 @php
-                                    $statusColors = ['draft' => 'secondary', 'active' => 'success', 'expired' => 'warning', 'cancelled' => 'danger'];
+                                    $statusColors = ['draft' => 'secondary', 'sent' => 'info', 'active' => 'success', 'expired' => 'warning', 'cancelled' => 'danger'];
                                 @endphp
                                 <span class="badge bg-{{ $statusColors[$contract->status] ?? 'secondary' }}">
                                     {{ __($contract->status) }}

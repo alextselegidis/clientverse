@@ -180,7 +180,7 @@
                                         {{ $contract->title }}
                                     </a>
                                     @php
-                                        $contractStatusColors = ['draft' => 'secondary', 'active' => 'success', 'expired' => 'warning', 'cancelled' => 'danger'];
+                                        $contractStatusColors = ['draft' => 'secondary', 'sent' => 'info', 'active' => 'success', 'expired' => 'warning', 'cancelled' => 'danger'];
                                     @endphp
                                     <span class="badge bg-{{ $contractStatusColors[$contract->status] ?? 'secondary' }} float-end">
                                         {{ __($contract->status) }}

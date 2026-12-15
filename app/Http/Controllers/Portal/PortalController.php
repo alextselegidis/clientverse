@@ -39,7 +39,7 @@ class PortalController extends Controller
             'invoices' => $sent(Invoice::class),
             'estimates' => $sent(Estimate::class),
             'proposals' => $sent(Proposal::class),
-            'contracts' => Contract::where('customer_id', $customerId)->latest('start_date')->latest('id')->get(),
+            'contracts' => Contract::where('customer_id', $customerId)->where('status', '!=', 'draft')->latest('start_date')->latest('id')->get(),
             'projects' => Project::where('customer_id', $customerId)->where('visibility', 'shared')->latest()->get(),
             'tickets' => Ticket::where('customer_id', $customerId)->latest('updated_at')->get(),
             'announcements' => Announcement::shownTo('customers')->get(),

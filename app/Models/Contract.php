@@ -111,7 +111,7 @@ class Contract extends Model
      */
     public function canBeSigned(): bool
     {
-        return !$this->signed_at && in_array($this->status, ['draft', 'active'], true);
+        return !$this->signed_at && in_array($this->status, ['sent', 'active'], true);
     }
 
     public function sign(string $name, ?string $ip): void
@@ -121,7 +121,7 @@ class Contract extends Model
         $this->signed_at = now();
         $this->signed_date = today();
 
-        if ($this->status === 'draft') {
+        if ($this->status === 'sent') {
             $this->status = 'active';
         }
 
@@ -132,6 +132,7 @@ class Contract extends Model
     {
         return [
             'draft' => __('draft'),
+            'sent' => __('sent'),
             'active' => __('active'),
             'expired' => __('expired'),
             'cancelled' => __('cancelled'),

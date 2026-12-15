@@ -10,6 +10,8 @@
 
 - Monthly sales on the dashboard and "won deals" goals count deals by the day they were won instead of their
   expected close date, which left won deals without that date out entirely
+- The client portal no longer lists draft contracts, and a contract can only be signed once it has been sent;
+  emailing a draft contract now marks it sent (re-send any unsigned contract that was emailed before this update)
 
 
 ## [1.1.0-alpha.1] - 2026-11-24

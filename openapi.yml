@@ -588,7 +588,7 @@ components:
           enum: [fixed, recurring]
         status:
           type: string
-          enum: [draft, active, expired, cancelled]
+          enum: [draft, sent, active, expired, cancelled]
         start_date:
           type: string
           format: date
@@ -2134,7 +2134,7 @@ paths:
           in: query
           schema:
             type: string
-            enum: [draft, active, expired, cancelled]
+            enum: [draft, sent, active, expired, cancelled]
         - name: filter[value]
           in: query
           schema:
